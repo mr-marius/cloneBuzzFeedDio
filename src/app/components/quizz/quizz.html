@@ -1,0 +1,29 @@
+<div class="quizz-container">
+    <div class="quizz-logo">
+        <img src="assets/images/logo.png">
+        <h3>{{title}}</h3>
+    </div>
+    <div
+        *ngIf="!finished" 
+        class="quizz-questions">
+        <h3>{{questionSelected.question}}</h3>
+    </div>
+    <div 
+        *ngIf="!finished"
+        class="quizz-options">
+        
+        <button 
+            *ngFor="let option of questionSelected.options; let i = index"
+            (click)="userChoose(option.alias)"
+            class="button-options">
+            {{option.name}}
+        </button> 
+    
+    </div>
+    @if (finished) {
+    <div class="quizz-results">
+        <h1>O seu resultado é: </h1>
+        <p>{{answerSelected}}</p>
+    </div> 
+    }
+</div>
